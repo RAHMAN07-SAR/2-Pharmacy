@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty & Staff | Pharmacy College</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#0f172a',
+                        'vintage-blue': '#1e293b',
+                        'accent-blue': '#3b82f6',
+                        'light-blue': '#60a5fa',
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 15s infinite linear',
+                        'roll': 'roll 20s linear infinite',
+                        'pulse-slow': 'pulse 4s infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'fade-up': 'fadeUp 0.8s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%': { transform: 'translateY(0) translateX(0) rotate(0deg)' },
+                            '25%': { transform: 'translateY(-20px) translateX(10px) rotate(90deg)' },
+                            '50%': { transform: 'translateY(0) translateX(20px) rotate(180deg)' },
+                            '75%': { transform: 'translateY(20px) translateX(10px) rotate(270deg)' },
+                            '100%': { transform: 'translateY(0) translateX(0) rotate(360deg)' },
+                        },
+                        roll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            overflow-x: hidden;
+        }
+        
+        /* Custom cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #3b82f6;
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            transition-property: width, height, border;
+        }
+        
+        .cursor.hover {
+            width: 50px;
+            height: 50px;
+            border-width: 3px;
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Floating pebbles background */
+        .floating-pebbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .pebble {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        /* Gradient text effect */
+        .gradient-text {
+            background: linear-gradient(45deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Hover shine effect */
+        .hover-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hover-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .hover-effect:hover::before {
+            left: 100%;
+        }
+        
+        /* Card tilt animation */
+        .tilt-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .tilt-card:hover {
+            transform: rotateY(5deg) rotateX(5deg) translateY(-5px);
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Rolling text animation */
+        .rolling-text-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: roll 20s linear infinite;
+        }
+        
+        /* Glow effect */
+        .glow {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        
+        /* Pulse animation for icons */
+        .pulse-icon {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Enhanced gradient text */
+        .enhanced-gradient {
+            background: linear-gradient(45deg, #3b82f6, #60a5fa, #1d4ed8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Text shadow effect */
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Special border animation */
+        .border-animation {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .border-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            animation: borderSlide 3s linear infinite;
+        }
+        
+        @keyframes borderSlide {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Special hover effect for buttons */
+        .btn-special {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-special::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+        
+        .btn-special:hover::before {
+            left: 100%;
+        }
+        
+        /* Advanced glow effect for cards */
+        .advanced-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .advanced-glow:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.5), 0 0 40px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Faculty card specific styles */
+        .faculty-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-10px) rotateY(5deg) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+        
+        .faculty-card .front, .faculty-card .back {
+            backface-visibility: hidden;
+            transition: transform 0.6s;
+        }
+        
+        .faculty-card .back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotateY(180deg);
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .faculty-card.flipped .front {
+            transform: rotateY(180deg);
+        }
+        
+        .faculty-card.flipped .back {
+            transform: rotateY(0);
+        }
+        
+        /* Department filter tabs */
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .filter-tab {
+            padding: 10px 20px;
+            background: #1e293b;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .filter-tab:hover {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .filter-tab.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #60a5fa;
+        }
+        
+        /* Search bar styles */
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border-radius: 50px;
+            background: #1e293b;
+            border: 2px solid #334155;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 18px;
+        }
+        
+        /* Faculty image styles */
+        .faculty-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #3b82f6;
+            margin: 0 auto 15px;
+        }
+        
+        /* Qualification badges */
+        .qualification-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+        
+        /* Apply Now button animation */
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+            }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        /* Floating animation for elements */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Stats counter animation */
+        .counter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+        
+        /* Staff section styles */
+        .staff-card {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .staff-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .filter-tabs {
+                gap: 5px;
+            }
+            
+            .filter-tab {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .faculty-img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark-blue text-white">
+    <!-- Custom cursor -->
+    <div class="cursor"></div>
+    
+    <!-- Floating pebbles background -->
+    <div class="floating-pebbles" id="pebbles-container"></div>
+
+   
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-vintage-blue/90 backdrop-blur-md shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-accent-blue flex items-center justify-center mr-3 glow">
+                    <i class="fas fa-mortar-pestle text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-playfair text-xl font-bold text-white">Pharmacy College</h1>
+                    <p class="text-xs text-light-blue">HYDERABAD</p>
+                </div>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Home</a>
+                <a href="about.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">About</a>
+                <a href="course.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Courses</a>
+                <a href="research.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Research</a>
+                <a href="admission.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Admissions</a>
+                <a href="department.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Departments</a>
+                <a href="faculty.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Faculty</a>
+                <a href="infrastructure.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Infrastructure</a>
+                <a href="news.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">News</a>
+                <a href="contact.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Contact</a>
+            </nav>
+            
+            <!-- Mobile menu button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-300 focus:outline-none transition-transform duration-300 hover:scale-110">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden bg-vintage-blue py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="index.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Home</a>
+                <a href="about.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">About</a>
+                <a href="course.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Courses</a>
+                <a href="research.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Research</a>
+                <a href="admission.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Admissions</a>
+                <a href="department.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Departments</a>
+                <a href="faculty.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Faculty</a>
+                <a href="infrastructure.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Infrastructure</a>
+                <a href="news.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">News</a>
+                <a href="contact.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-vintage-blue/80 to-dark-blue/80 z-10"></div>
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0" style="background-image: url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 py-20 text-center text-white relative z-20">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 fade-in font-playfair text-shadow">Meet Our <span class="enhanced-gradient">Esteemed Faculty</span></h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto fade-in text-shadow">Dedicated Educators, Researchers, and Practitioners Shaping Future Pharmacists</p>
+            <div class="fade-in flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#faculty-grid" class="inline-flex items-center bg-accent-blue hover:bg-light-blue text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl btn-special glow">
+                    Explore Faculty <i class="fas fa-arrow-down ml-2"></i>
+                </a>
+                <a href="#join-faculty" class="inline-flex items-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl btn-special">
+                    Join Our Faculty <i class="fas fa-user-plus ml-2"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Rolling text -->
+        <div class="absolute bottom-0 left-0 w-full bg-vintage-blue/70 py-3 z-20 overflow-hidden">
+            <div class="rolling-text-content whitespace-nowrap">
+                <span class="mr-16"><i class="fas fa-graduation-cap mr-2 text-yellow-400"></i> 50+ PhD Faculty Members</span>
+                <span class="mr-16"><i class="fas fa-award mr-2 text-accent-blue"></i> Award-Winning Researchers</span>
+                <span class="mr-16"><i class="fas fa-industry mr-2 text-green-400"></i> Industry Experience</span>
+                <span class="mr-16"><i class="fas fa-book mr-2 text-purple-400"></i> Published Authors</span>
+                <span class="mr-16"><i class="fas fa-globe mr-2 text-red-400"></i> International Collaborations</span>
+                <span class="mr-16"><i class="fas fa-handshake mr-2 text-indigo-400"></i> Student Mentorship</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Stats -->
+    <section class="py-16 bg-vintage-blue">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center fade-in">
+                <div class="bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700">
+                    <div class="counter" data-target="65">0</div>
+                    <p class="text-gray-300 mt-2">Faculty Members</p>
+                </div>
+                <div class="bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700">
+                    <div class="counter" data-target="52">0</div>
+                    <p class="text-gray-300 mt-2">PhD Holders</p>
+                </div>
+                <div class="bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700">
+                    <div class="counter" data-target="150">0</div>
+                    <p class="text-gray-300 mt-2">Publications</p>
+                </div>
+                <div class="bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700">
+                    <div class="counter" data-target="25">0</div>
+                    <p class="text-gray-300 mt-2">Research Projects</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Grid Section -->
+    <section id="faculty-grid" class="py-16 bg-dark-blue">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 fade-in font-playfair text-shadow">Our <span class="enhanced-gradient">Faculty Members</span></h2>
+            <p class="text-xl text-center text-gray-300 mb-12 fade-in">Experts in pharmaceutical sciences dedicated to education and research</p>
+            
+            <!-- Department Filter Tabs -->
+            <div class="filter-tabs fade-in">
+                <div class="filter-tab active" data-filter="all">All Departments</div>
+                <div class="filter-tab" data-filter="pharmaceutics">Pharmaceutics</div>
+                <div class="filter-tab" data-filter="pharmaceutical-chemistry">Pharmaceutical Chemistry</div>
+                <div class="filter-tab" data-filter="pharmacology">Pharmacology</div>
+                <div class="filter-tab" data-filter="pharmacognosy">Pharmacognosy</div>
+                <div class="filter-tab" data-filter="pharmacy-practice">Pharmacy Practice</div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-container fade-in">
+                <input type="text" id="faculty-search" class="search-input" placeholder="Search faculty by name, specialization, or research interest...">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <!-- Faculty Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="faculty-container">
+                <!-- Faculty Member 1 -->
+                <div class="faculty-card bg-vintage-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700 fade-in hover-effect" data-department="pharmaceutics">
+                    <div class="front">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Rajesh Kumar" class="faculty-img">
+                        <h3 class="text-xl font-bold text-center mb-2 text-white">Dr. Rajesh Kumar</h3>
+                        <p class="text-accent-blue text-center font-medium mb-3">Professor & Head</p>
+                        <div class="text-center mb-4">
+                            <span class="qualification-badge">Ph.D. (Pharmaceutics)</span>
+                            <span class="qualification-badge">M.Pharm</span>
+                        </div>
+                        <p class="text-gray-300 text-center mb-4">Department of Pharmaceutics</p>
+                        <div class="text-center">
+                            <a href="mailto:rajesh.kumar@pharmacycollege.edu.in" class="text-light-blue hover:text-accent-blue transition-colors">
+                                <i class="fas fa-envelope mr-2"></i> rajesh.kumar@pharmacycollege.edu.in
+                            </a>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="view-research-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                View Research Interests <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <h4 class="text-lg font-bold mb-3 text-white text-center">Research Interests</h4>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Novel Drug Delivery Systems</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Nanotechnology in Pharmaceuticals</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Controlled Release Formulations</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Biopharmaceutics & Pharmacokinetics</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 text-center">
+                            <button class="flip-back-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                <i class="fas fa-arrow-left mr-1"></i> Back to Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Member 2 -->
+                <div class="faculty-card bg-vintage-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700 fade-in hover-effect" data-department="pharmaceutical-chemistry">
+                    <div class="front">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Dr. Anil Mehta" class="faculty-img">
+                        <h3 class="text-xl font-bold text-center mb-2 text-white">Dr. Anil Mehta</h3>
+                        <p class="text-accent-blue text-center font-medium mb-3">Professor</p>
+                        <div class="text-center mb-4">
+                            <span class="qualification-badge">Ph.D. (Medicinal Chemistry)</span>
+                            <span class="qualification-badge">M.Pharm</span>
+                        </div>
+                        <p class="text-gray-300 text-center mb-4">Department of Pharmaceutical Chemistry</p>
+                        <div class="text-center">
+                            <a href="mailto:anil.mehta@pharmacycollege.edu.in" class="text-light-blue hover:text-accent-blue transition-colors">
+                                <i class="fas fa-envelope mr-2"></i> anil.mehta@pharmacycollege.edu.in
+                            </a>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="view-research-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                View Research Interests <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <h4 class="text-lg font-bold mb-3 text-white text-center">Research Interests</h4>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Drug Design & Synthesis</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Computer-Aided Drug Design</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Medicinal Chemistry of Natural Products</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>QSAR Studies</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 text-center">
+                            <button class="flip-back-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                <i class="fas fa-arrow-left mr-1"></i> Back to Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Member 3 -->
+                <div class="faculty-card bg-vintage-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700 fade-in hover-effect" data-department="pharmacology">
+                    <div class="front">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Sanjay Mishra" class="faculty-img">
+                        <h3 class="text-xl font-bold text-center mb-2 text-white">Dr. Sanjay Mishra</h3>
+                        <p class="text-accent-blue text-center font-medium mb-3">Associate Professor</p>
+                        <div class="text-center mb-4">
+                            <span class="qualification-badge">Ph.D. (Pharmacology)</span>
+                            <span class="qualification-badge">M.Pharm</span>
+                        </div>
+                        <p class="text-gray-300 text-center mb-4">Department of Pharmacology</p>
+                        <div class="text-center">
+                            <a href="mailto:sanjay.mishra@pharmacycollege.edu.in" class="text-light-blue hover:text-accent-blue transition-colors">
+                                <i class="fas fa-envelope mr-2"></i> sanjay.mishra@pharmacycollege.edu.in
+                            </a>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="view-research-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                View Research Interests <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <h4 class="text-lg font-bold mb-3 text-white text-center">Research Interests</h4>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Neuropharmacology</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Cardiovascular Pharmacology</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Molecular Pharmacology</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Drug Screening & Evaluation</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 text-center">
+                            <button class="flip-back-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                <i class="fas fa-arrow-left mr-1"></i> Back to Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Member 4 -->
+                <div class="faculty-card bg-vintage-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700 fade-in hover-effect" data-department="pharmacognosy">
+                    <div class="front">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Dr. Vijay Patel" class="faculty-img">
+                        <h3 class="text-xl font-bold text-center mb-2 text-white">Dr. Vijay Patel</h3>
+                        <p class="text-accent-blue text-center font-medium mb-3">Professor</p>
+                        <div class="text-center mb-4">
+                            <span class="qualification-badge">Ph.D. (Pharmacognosy)</span>
+                            <span class="qualification-badge">M.Pharm</span>
+                        </div>
+                        <p class="text-gray-300 text-center mb-4">Department of Pharmacognosy</p>
+                        <div class="text-center">
+                            <a href="mailto:vijay.patel@pharmacycollege.edu.in" class="text-light-blue hover:text-accent-blue transition-colors">
+                                <i class="fas fa-envelope mr-2"></i> vijay.patel@pharmacycollege.edu.in
+                            </a>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="view-research-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                View Research Interests <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <h4 class="text-lg font-bold mb-3 text-white text-center">Research Interests</h4>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Phytochemistry & Standardization</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Natural Product Drug Discovery</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Herbal Drug Formulation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Ethnopharmacology</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 text-center">
+                            <button class="flip-back-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                <i class="fas fa-arrow-left mr-1"></i> Back to Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Member 5 -->
+                <div class="faculty-card bg-vintage-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700 fade-in hover-effect" data-department="pharmacy-practice">
+                    <div class="front">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dr. Anjali Singh" class="faculty-img">
+                        <h3 class="text-xl font-bold text-center mb-2 text-white">Dr. Anjali Singh</h3>
+                        <p class="text-accent-blue text-center font-medium mb-3">Associate Professor</p>
+                        <div class="text-center mb-4">
+                            <span class="qualification-badge">Ph.D. (Pharmacy Practice)</span>
+                            <span class="qualification-badge">Pharm.D</span>
+                        </div>
+                        <p class="text-gray-300 text-center mb-4">Department of Pharmacy Practice</p>
+                        <div class="text-center">
+                            <a href="mailto:anjali.singh@pharmacycollege.edu.in" class="text-light-blue hover:text-accent-blue transition-colors">
+                                <i class="fas fa-envelope mr-2"></i> anjali.singh@pharmacycollege.edu.in
+                            </a>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="view-research-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                View Research Interests <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <h4 class="text-lg font-bold mb-3 text-white text-center">Research Interests</h4>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Clinical Pharmacy Practice</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Pharmacoepidemiology</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Patient Safety & Medication Adherence</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Health Outcomes Research</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 text-center">
+                            <button class="flip-back-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                <i class="fas fa-arrow-left mr-1"></i> Back to Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Member 6 -->
+                <div class="faculty-card bg-vintage-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700 fade-in hover-effect" data-department="pharmaceutics">
+                    <div class="front">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Prof. Sunita Sharma" class="faculty-img">
+                        <h3 class="text-xl font-bold text-center mb-2 text-white">Prof. Sunita Sharma</h3>
+                        <p class="text-accent-blue text-center font-medium mb-3">Assistant Professor</p>
+                        <div class="text-center mb-4">
+                            <span class="qualification-badge">M.Pharm</span>
+                            <span class="qualification-badge">NET</span>
+                        </div>
+                        <p class="text-gray-300 text-center mb-4">Department of Pharmaceutics</p>
+                        <div class="text-center">
+                            <a href="mailto:sunita.sharma@pharmacycollege.edu.in" class="text-light-blue hover:text-accent-blue transition-colors">
+                                <i class="fas fa-envelope mr-2"></i> sunita.sharma@pharmacycollege.edu.in
+                            </a>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="view-research-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                View Research Interests <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <h4 class="text-lg font-bold mb-3 text-white text-center">Research Interests</h4>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Pharmaceutical Technology</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Quality by Design in Formulation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Process Optimization</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-accent-blue mr-2 mt-1 text-xs"></i>
+                                <span>Industrial Pharmacy</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 text-center">
+                            <button class="flip-back-btn text-accent-blue font-medium hover:text-light-blue transition-colors">
+                                <i class="fas fa-arrow-left mr-1"></i> Back to Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-12 fade-in">
+                <button id="load-more-faculty" class="inline-flex items-center bg-accent-blue hover:bg-light-blue text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl btn-special">
+                    Load More Faculty <i class="fas fa-plus-circle ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Section -->
+    <section class="py-16 bg-vintage-blue">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 fade-in font-playfair text-shadow">Administrative <span class="enhanced-gradient">Staff</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Staff Member 1 -->
+                <div class="staff-card bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700 fade-in hover-effect text-center">
+                    <div class="w-20 h-20 rounded-full bg-accent-blue flex items-center justify-center mx-auto mb-4 text-white text-2xl">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">Mr. Ramesh Kumar</h3>
+                    <p class="text-accent-blue font-medium mb-3">College Administrator</p>
+                    <p class="text-gray-300 text-sm mb-4">Overall administration and management of college operations</p>
+                    <div class="text-center">
+                        <a href="mailto:ramesh.kumar@pharmacycollege.edu.in" class="text-light-blue hover:text-accent-blue transition-colors text-sm">
+                            <i class="fas fa-envelope mr-1"></i> ramesh.kumar@pharmacycollege.edu.in
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Staff Member 2 -->
+                <div class="staff-card bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700 fade-in hover-effect text-center">
+                    <div class="w-20 h-20 rounded-full bg-green-500 flex items-center justify-center mx-auto mb-4 text-white text-2xl">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">Ms. Priya Reddy</h3>
+                    <p class="text-accent-blue font-medium mb-3">Student Affairs Coordinator</p>
+                    <p class="text-gray-300 text-sm mb-4">Student support services, events, and extracurricular activities</p>
+                    <div class="text-center">
+                        <a href="mailto:priya.reddy@pharmacycollege.edu.in" class="text-light-blue hover:text-accent-blue transition-colors text-sm">
+                            <i class="fas fa-envelope mr-1"></i> priya.reddy@pharmacycollege.edu.in
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Staff Member 3 -->
+                <div class="staff-card bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700 fade-in hover-effect text-center">
+                    <div class="w-20 h-20 rounded-full bg-purple-500 flex items-center justify-center mx-auto mb-4 text-white text-2xl">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">Mr. Suresh Patel</h3>
+                    <p class="text-accent-blue font-medium mb-3">Lab Manager</p>
+                    <p class="text-gray-300 text-sm mb-4">Laboratory equipment maintenance and inventory management</p>
+                    <div class="text-center">
+                        <a href="mailto:suresh.patel@pharmacycollege.edu.in" class="text-light-blue hover:text-accent-blue transition-colors text-sm">
+                            <i class="fas fa-envelope mr-1"></i> suresh.patel@pharmacycollege.edu.in
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Staff Member 4 -->
+                <div class="staff-card bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700 fade-in hover-effect text-center">
+                    <div class="w-20 h-20 rounded-full bg-yellow-500 flex items-center justify-center mx-auto mb-4 text-white text-2xl">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">Ms. Anitha Rao</h3>
+                    <p class="text-accent-blue font-medium mb-3">Library In-Charge</p>
+                    <p class="text-gray-300 text-sm mb-4">Library resources, journals, and digital access management</p>
+                    <div class="text-center">
+                        <a href="mailto:anitha.rao@pharmacycollege.edu.in" class="text-light-blue hover:text-accent-blue transition-colors text-sm">
+                            <i class="fas fa-envelope mr-1"></i> anitha.rao@pharmacycollege.edu.in
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Our Faculty CTA -->
+    <section id="join-faculty" class="py-16 bg-dark-blue">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-gradient-to-r from-accent-blue to-light-blue rounded-xl shadow-lg p-8 advanced-glow border border-gray-700 fade-in">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 font-playfair text-shadow">Join Our <span class="text-white">Esteemed Faculty</span></h2>
+                    <p class="text-xl mb-8 max-w-2xl mx-auto text-shadow">We're always looking for talented educators and researchers to join our team and contribute to pharmaceutical education.</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#" class="inline-flex items-center bg-dark-blue hover:bg-vintage-blue text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl btn-special glow">
+                            <i class="fas fa-briefcase mr-2"></i> Current Openings
+                        </a>
+                        <a href="#" class="inline-flex items-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl btn-special pulse-glow">
+                            Apply Now <i class="fas fa-paper-plane ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-blue border-t border-gray-700 py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- College Info -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-accent-blue flex items-center justify-center mr-3 glow">
+                            <i class="fas fa-mortar-pestle text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-playfair text-xl font-bold text-white">Pharmacy College</h2>
+                            <p class="text-xs text-light-blue">HYDERABAD</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Premier institution for pharmaceutical education and research in Hyderabad.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-accent-blue transition-all duration-300 transform hover:scale-125">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent-blue transition-all duration-300 transform hover:scale-125">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent-blue transition-all duration-300 transform hover:scale-125">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent-blue transition-all duration-300 transform hover:scale-125">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-accent-blue mt-1 mr-3"></i>
+                            <span class="text-gray-400">Pharmacy College Road, Hitech City, Hyderabad, Telangana 500081</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-accent-blue mr-3"></i>
+                            <span class="text-gray-400">+91 40 1234 5678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-accent-blue mr-3"></i>
+                            <span class="text-gray-400">info@pharmacycollege.edu.in</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">About Us</a></li>
+                        <li><a href="courses.html" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">Courses</a></li>
+                        <li><a href="research.html" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">Research</a></li>
+                        <li><a href="admissions.html" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">Admissions</a></li>
+                        <li><a href="departments.html" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">Departments</a></li>
+                        <li><a href="faculty.html" class="text-accent-blue transition-colors duration-300">Faculty</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-vintage-blue text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-accent-blue w-full border border-gray-700">
+                        <button class="bg-accent-blue hover:bg-light-blue text-white px-4 py-2 rounded-r-lg transition-colors duration-300 glow">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Pharmacy College, Hyderabad. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.querySelector('.cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        
+        // Add hover effect to cursor
+        const hoverElements = document.querySelectorAll('a, button, .tilt-card, .hover-effect, .faculty-card, .staff-card');
+        hoverElements.forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                cursor.classList.add('hover');
+            });
+            element.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hover');
+            });
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Create floating pebbles
+        const pebblesContainer = document.getElementById('pebbles-container');
+        for (let i = 0; i < 30; i++) {
+            const pebble = document.createElement('div');
+            pebble.classList.add('pebble', 'animate-float');
+            
+            // Random size between 10px and 40px
+            const size = Math.random() * 30 + 10;
+            pebble.style.width = `${size}px`;
+            pebble.style.height = `${size}px`;
+            
+            // Random position
+            pebble.style.left = `${Math.random() * 100}%`;
+            pebble.style.top = `${Math.random() * 100}%`;
+            
+            // Random animation delay
+            pebble.style.animationDelay = `${Math.random() * 15}s`;
+            
+            pebblesContainer.appendChild(pebble);
+        }
+        
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Initial check in case elements are already in view
+        fadeInOnScroll();
+        
+        // Enhanced hover effects for faculty cards
+        const facultyCards = document.querySelectorAll('.faculty-card');
+        facultyCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('flipped')) {
+                    this.style.transform = 'translateY(-15px) rotateY(8deg) rotateX(5deg) scale(1.03)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('flipped')) {
+                    this.style.transform = 'translateY(0) rotateY(0) rotateX(0) scale(1)';
+                }
+            });
+        });
+        
+        // Faculty card flip functionality
+        const viewResearchButtons = document.querySelectorAll('.view-research-btn');
+        const flipBackButtons = document.querySelectorAll('.flip-back-btn');
+        
+        viewResearchButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const card = this.closest('.faculty-card');
+                card.classList.add('flipped');
+                card.style.transform = 'translateY(-15px) scale(1.03)';
+            });
+        });
+        
+        flipBackButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const card = this.closest('.faculty-card');
+                card.classList.remove('flipped');
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Department filter functionality
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const facultyCardsAll = document.querySelectorAll('.faculty-card');
+        
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                filterTabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                // Show/hide faculty cards based on filter
+                facultyCardsAll.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-department') === filterValue) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.getElementById('faculty-search');
+        
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            facultyCardsAll.forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                const department = card.querySelector('p.text-gray-300').textContent.toLowerCase();
+                const researchItems = card.querySelectorAll('.back li span');
+                
+                let researchText = '';
+                researchItems.forEach(item => {
+                    researchText += item.textContent.toLowerCase() + ' ';
+                });
+                
+                if (name.includes(searchTerm) || department.includes(searchTerm) || researchText.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+        
+        // Load more faculty functionality
+        const loadMoreButton = document.getElementById('load-more-faculty');
+        let facultyCount = 6; // Initial number of faculty displayed
+        
+        loadMoreButton.addEventListener('click', function() {
+            // In a real application, this would fetch more data from a server
+            // For this example, we'll simulate loading more faculty
+            
+            // Create a loading state
+            this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Loading...';
+            this.disabled = true;
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Reset button
+                this.innerHTML = 'Load More Faculty <i class="fas fa-plus-circle ml-2"></i>';
+                this.disabled = false;
+                
+                // Show message that all faculty are loaded (in a real app, would check if more exist)
+                if (facultyCount >= 12) {
+                    this.innerHTML = 'All Faculty Loaded <i class="fas fa-check ml-2"></i>';
+                    this.disabled = true;
+                    this.classList.remove('bg-accent-blue', 'hover:bg-light-blue');
+                    this.classList.add('bg-gray-500');
+                    return;
+                }
+                
+                // Add more faculty cards (simulated)
+                facultyCount += 3;
+                
+                // In a real application, new faculty data would be appended here
+                // For this demo, we'll just show an alert
+                alert('In a real application, more faculty profiles would be loaded here. For this demo, we are showing a limited set.');
+            }, 1500);
+        });
+        
+        // Counter animation for stats
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        
+        const animateCounter = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounter, 10);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        };
+        
+        // Start counter animation when stats section is in view
+        const statsSection = document.querySelector('.bg-vintage-blue');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(statsSection);
+    </script>
+</body>
+</html>

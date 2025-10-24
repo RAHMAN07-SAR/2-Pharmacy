@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions 2025 | Pharmacy College</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#0f172a',
+                        'vintage-blue': '#1e293b',
+                        'accent-blue': '#3b82f6',
+                        'light-blue': '#60a5fa',
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 15s infinite linear',
+                        'roll': 'roll 20s linear infinite',
+                        'pulse-slow': 'pulse 4s infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'fade-up': 'fadeUp 0.8s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%': { transform: 'translateY(0) translateX(0) rotate(0deg)' },
+                            '25%': { transform: 'translateY(-20px) translateX(10px) rotate(90deg)' },
+                            '50%': { transform: 'translateY(0) translateX(20px) rotate(180deg)' },
+                            '75%': { transform: 'translateY(20px) translateX(10px) rotate(270deg)' },
+                            '100%': { transform: 'translateY(0) translateX(0) rotate(360deg)' },
+                        },
+                        roll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            overflow-x: hidden;
+        }
+        
+        /* Custom cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #3b82f6;
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            transition-property: width, height, border;
+        }
+        
+        .cursor.hover {
+            width: 50px;
+            height: 50px;
+            border-width: 3px;
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Floating pebbles background */
+        .floating-pebbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .pebble {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        /* Gradient text effect */
+        .gradient-text {
+            background: linear-gradient(45deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Hover shine effect */
+        .hover-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hover-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .hover-effect:hover::before {
+            left: 100%;
+        }
+        
+        /* Card tilt animation */
+        .tilt-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .tilt-card:hover {
+            transform: rotateY(5deg) rotateX(5deg) translateY(-5px);
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Rolling text animation */
+        .rolling-text-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: roll 20s linear infinite;
+        }
+        
+        /* Glow effect */
+        .glow {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        
+        /* Pulse animation for icons */
+        .pulse-icon {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Enhanced gradient text */
+        .enhanced-gradient {
+            background: linear-gradient(45deg, #3b82f6, #60a5fa, #1d4ed8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Text shadow effect */
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Special border animation */
+        .border-animation {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .border-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            animation: borderSlide 3s linear infinite;
+        }
+        
+        @keyframes borderSlide {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Special hover effect for buttons */
+        .btn-special {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-special::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+        
+        .btn-special:hover::before {
+            left: 100%;
+        }
+        
+        /* Advanced glow effect for cards */
+        .advanced-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .advanced-glow:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.5), 0 0 40px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Course card specific styles */
+        .course-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px) rotateY(5deg) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* Timeline styles */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #3b82f6;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -13px;
+            background-color: #1e293b;
+            border: 4px solid #3b82f6;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid #3b82f6;
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent #3b82f6;
+        }
+        
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid #3b82f6;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent #3b82f6 transparent transparent;
+        }
+        
+        .right::after {
+            left: -13px;
+        }
+        
+        /* Table styles */
+        .admission-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .admission-table th, .admission-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .admission-table th {
+            background-color: #1e293b;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .admission-table tr:hover {
+            background-color: #1e293b;
+        }
+        
+        /* Accordion styles */
+        .accordion-item {
+            border-bottom: 1px solid #334155;
+        }
+        
+        .accordion-header {
+            padding: 15px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .accordion-content.active {
+            max-height: 500px;
+        }
+        
+        /* Countdown styles */
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 15px;
+            min-width: 80px;
+        }
+        
+        .countdown-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+        
+        .countdown-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+        
+        /* Floating animation for elements */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Apply Now button animation */
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+            }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        /* Responsive timeline */
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::before {
+                left: 60px;
+                border: medium solid #3b82f6;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent #3b82f6 transparent transparent;
+            }
+            
+            .left::after, .right::after {
+                left: 18px;
+            }
+            
+            .right {
+                left: 0%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark-blue text-white">
+    <!-- Custom cursor -->
+    <div class="cursor"></div>
+    
+    <!-- Floating pebbles background -->
+    <div class="floating-pebbles" id="pebbles-container"></div>
+
+    
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-vintage-blue/90 backdrop-blur-md shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-accent-blue flex items-center justify-center mr-3 glow">
+                    <i class="fas fa-mortar-pestle text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-playfair text-xl font-bold text-white">Pharmacy College</h1>
+                    <p class="text-xs text-light-blue">HYDERABAD</p>
+                </div>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Home</a>
+                <a href="about.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">About</a>
+                <a href="course.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Courses</a>
+                <a href="research.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Research</a>
+                <a href="admission.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Admissions</a>
+                <a href="department.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Departments</a>
+                <a href="faculty.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Faculty</a>
+                <a href="infrastructure.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Infrastructure</a>
+                <a href="news.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">News</a>
+                <a href="contact.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300 hover:scale-105">Contact</a>
+            </nav>
+            
+            <!-- Mobile menu button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-300 focus:outline-none transition-transform duration-300 hover:scale-110">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden bg-vintage-blue py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="index.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Home</a>
+                <a href="about.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">About</a>
+                <a href="course.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Courses</a>
+                <a href="research.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Research</a>
+                <a href="admission.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Admissions</a>
+                <a href="department.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Departments</a>
+                <a href="faculty.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Faculty</a>
+                <a href="infrastructure.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Infrastructure</a>
+                <a href="news.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">News</a>
+                <a href="contact.html" class="text-gray-300 hover:text-accent-blue font-medium transition-all duration-300">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-vintage-blue/80 to-dark-blue/80 z-10"></div>
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 py-20 text-center text-white relative z-20">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 fade-in font-playfair text-shadow">Admissions <span class="enhanced-gradient">2025</span></h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto fade-in text-shadow">Begin Your Journey to Become a Healthcare Leader</p>
+            <div class="fade-in flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#application-process" class="inline-flex items-center bg-accent-blue hover:bg-light-blue text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl btn-special glow">
+                    Application Process <i class="fas fa-arrow-down ml-2"></i>
+                </a>
+                <button id="apply-now-hero" class="inline-flex items-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl btn-special pulse-glow">
+                    Apply Now <i class="fas fa-paper-plane ml-2"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Rolling text -->
+        <div class="absolute bottom-0 left-0 w-full bg-vintage-blue/70 py-3 z-20 overflow-hidden">
+            <div class="rolling-text-content whitespace-nowrap">
+                <span class="mr-16"><i class="fas fa-university mr-2 text-yellow-400"></i> NAAC A+ Accredited Institution</span>
+                <span class="mr-16"><i class="fas fa-graduation-cap mr-2 text-accent-blue"></i> 100+ Industry Partnerships</span>
+                <span class="mr-16"><i class="fas fa-rupee-sign mr-2 text-green-400"></i> Scholarships Available for Meritorious Students</span>
+                <span class="mr-16"><i class="fas fa-briefcase mr-2 text-purple-400"></i> 95% Placement Record</span>
+                <span class="mr-16"><i class="fas fa-flask mr-2 text-red-400"></i> State-of-the-Art Research Facilities</span>
+                <span class="mr-16"><i class="fas fa-users mr-2 text-indigo-400"></i> Experienced Faculty with Industry Exposure</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admission Steps Timeline -->
+    <section id="application-process" class="py-16 bg-vintage-blue">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 fade-in font-playfair text-shadow">Admission <span class="enhanced-gradient">Process</span></h2>
+            
+            <div class="timeline fade-in">
+                <!-- Step 1 -->
+                <div class="timeline-item left">
+                    <div class="bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-accent-blue flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">1</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Application Submission</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">Fill out the online application form with accurate personal, educational, and contact details.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-2">
+                            <li>Online application form submission</li>
+                            <li>Upload required documents</li>
+                            <li>Pay application fee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="timeline-item right">
+                    <div class="bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-accent-blue flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">2</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Entrance Examination</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">Appear for the Pharmacy College Entrance Test (PCET) or submit valid scores from national-level tests.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-2">
+                            <li>PCET or national test scores</li>
+                            <li>Online proctored examination</li>
+                            <li>Result declaration within 15 days</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="timeline-item left">
+                    <div class="bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-accent-blue flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">3</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Counseling Session</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">Participate in the counseling session for course selection and document verification.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-2">
+                            <li>Online/offline counseling options</li>
+                            <li>Document verification</li>
+                            <li>Course and specialization selection</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="timeline-item right">
+                    <div class="bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-accent-blue flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">4</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Seat Allotment</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">Based on merit and preferences, seats will be allotted to candidates.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-2">
+                            <li>Merit-based seat allocation</li>
+                            <li>Seat acceptance and fee payment</li>
+                            <li>Admission confirmation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="timeline-item left">
+                    <div class="bg-dark-blue p-6 rounded-xl shadow-lg advanced-glow border border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-accent-blue flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">5</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Document Verification & Admission</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">Final document verification and completion of admission formalities.</p>
+                        <ul class="text-gray-300 list-disc list-inside space-y-2">
+                            <li>Original document submission</li>
+                            <li>Fee payment and receipt</li>
+                            <li>Identity card and enrollment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Tables -->
+    <section class="py-16 bg-dark-blue">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 fade-in font-playfair text-shadow">Program <span class="enhanced-gradient">Eligibility</span></h2>
+            
+            <div class="bg-vintage-blue rounded-xl shadow-lg p-6 advanced-glow border border-gray-700 fade-in">
+                <div class="overflow-x-auto">
+                    <table class="admission-table w-full">
+                        <thead>
+                            <tr>
+                                <th>Program</th>
+                                <th>Duration</th>
+                                <th>Eligibility Criteria</th>
+                                <th>Entrance Exam</th>
+                                <th>Seats</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">B.Pharm</td>
+                                <td>4 Years</td>
+                                <td>10+2 with Physics, Chemistry, Biology/Mathematics with minimum 50% marks</td>
+                                <td>PCET / State CET / NEET</td>
+                                <td>100</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">B.Pharm (Lateral Entry)</td>
+                                <td>3 Years</td>
+                                <td>D.Pharm with minimum 60% marks</td>
+                                <td>PCET (Lateral) / Merit-based</td>
+                                <td>20</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">M.Pharm</td>
+                                <td>2 Years</td>
+                                <td>B.Pharm with minimum 55% marks</td>
+                                <td>GPAT / PCET (PG)</td>
+                                <td>18 per specialization</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Pharm.D</td>
+                                <td>6 Years</td>
+                                <td>10+2 with Physics, Chemistry, Biology with minimum 50% marks</td>
+                                <td>PCET / NEET</td>
+                                <td>30</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Pharm.D (PB)</td>
+                                <td>3 Years</td>
+                                <td>B.Pharm degree from recognized institution</td>
+                                <td>PCET (PB) / Merit-based</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">D.Pharm</td>
+                                <td>2 Years</td>
+                                <td>10+2 with Science stream</td>
+                                <td>Merit-based</td>
+                                <td>60</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-8 p-4 bg-dark-blue rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 text-white">Important Notes:</h3>
+                    <ul class="text-gray-300 list-disc list-inside space-y-2">
+                        <li>Reservation policy as per Government norms</li>
+                        <li>5% relaxation in minimum marks for SC/ST candidates</li>
+                        <li>Age limit: Minimum 17 years as on 31st December 2025</li>
+                        <li>Foreign/NRI candidates: 15% supernumerary seats</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fee Structure -->
+    <section class="py-16 bg-vintage-blue">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 fade-in font-playfair text-shadow">Fee <span class="enhanced-gradient">Structure</span></h2>
+            
+            <div class="bg-dark-blue rounded-xl shadow-lg p-6 advanced-glow border border-gray-700 fade-in">
+                <!-- B.Pharm Accordion -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3 class="text-xl font-bold text-white">B.Pharm Program</h3>
+                        <span class="text-accent-blue">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="py-4">
+                            <div class="overflow-x-auto">
+                                <table class="admission-table w-full">
+                                    <thead>
+                                        <tr>
+                                            <th>Year</th>
+                                            <th>Tuition Fee</th>
+                                            <th>Development Fee</th>
+                                            <th>Other Charges</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1st Year</td>
+                                            <td>₹ 85,000</td>
+                                            <td>₹ 15,000</td>
+                                            <td>₹ 10,000</td>
+                                            <td>₹ 1,10,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2nd Year</td>
+                                            <td>₹ 85,000</td>
+                                            <td>₹ 15,000</td>
+                                            <td>₹ 8,000</td>
+                                            <td>₹ 1,08,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3rd Year</td>
+                                            <td>₹ 85,000</td>
+                                            <td>₹ 15,000</td>
+                                            <td>₹ 8,000</td>
+                                            <td>₹ 1,08,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4th Year</td>
+                                            <td>₹ 85,000</td>
+                                            <td>₹ 15,000</td>
+                                            <td>₹ 8,000</td>
+                                            <td>₹ 1,08,000</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-4 p-4 bg-vintage-blue rounded-lg">
+                                <p class="text-gray-300"><span class="font-bold text-accent-blue">Note:</span> One-time admission fee of ₹ 5,000 and caution deposit of ₹ 10,000 (refundable) to be paid at the time of admission.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- M.Pharm Accordion -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3 class="text-xl font-bold text-white">M.Pharm Program</h3>
+                        <span class="text-accent-blue">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="py-4">
+                            <div class="overflow-x-auto">
+                                <table class="admission-table w-full">
+                                    <thead>
+                                        <tr>
+                                            <th>Year</th>
+                                            <th>Tuition Fee</th>
+                                            <th>Development Fee</th>
+                                            <th>Other Charges</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1st Year</td>
+                                            <td>₹ 1,20,000</td>
+                                            <td>₹ 20,000</td>
+                                            <td>₹ 10,000</td>
+                                            <td>₹ 1,50,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2nd Year</td>
+                                            <td>₹ 1,20,000</td>
+                                            <td>₹ 20,000</td>
+                                            <td>₹ 8,000</td>
+                                            <td>₹ 1,48,000</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pharm.D Accordion -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3 class="text-xl font-bold text-white">Pharm.D Program</h3>
+                        <span class="text-accent-blue">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="py-4">
+                            <div class="overflow-x-auto">
+                                <table class="admission-table w-full">
+                                    <thead>
+                                        <tr>
+                                            <th>Year</th>
+                                            <th>Tuition Fee</th>
+                                            <th>Development Fee</th>
+                                            <th>Other Charges</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1st Year</td>
+                                            <td>₹ 1,50,000</td>
+                                            <td>₹ 25,000</td>
+                                            <td>₹ 15,000</td>
+                                            <td>₹ 1,90,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2nd Year</td>
+                                            <td>₹ 1,50,000</td>
+                                            <td>₹ 25,000</td>
+                                            <td>₹ 10,000</td>
+                                            <td>₹ 1,85,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3rd Year</td>
+                                            <td>₹ 1,50,000</td>
+                                            <td>₹ 25,000</td>
+                                            <td>₹ 10,000</td>
+                                            <td>₹ 1,85,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4th Year</td>
+                                            <td>₹ 1,50,000</td>
+                                            <td>₹ 25,000</td>
+                                            <td>₹ 10,000</td>
+                                            <td>₹ 1,85,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5th Year</td>
+                                            <td>₹ 1,50,000</td>
+                                            <td>₹ 25,000</td>
+                                            <td>₹ 10,000</td>
+                                            <td>₹ 1,85,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6th Year</td>
+                                            <td>₹ 1,50,000</td>
+                                            <td>₹ 25,000</td>
+                                            <td>₹ 10,000</td>
+                                            <td>₹ 1,85,000</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scholarships & Financial Aid -->
+    <section class="py-16 bg-dark-blue">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 fade-in font-playfair text-shadow">Scholarships & <span class="enhanced-gradient">Financial Aid</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Scholarship 1 -->
+                <div class="bg-vintage-blue p-6 rounded-xl shadow-lg course-card fade-in hover-effect advanced-glow border border-gray-700 transform transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-yellow-500/20 flex items-center justify-center mb-4 bounce-slow">
+                        <i class="fas fa-trophy text-yellow-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Merit Scholarship</h3>
+                    <p class="text-gray-300 mb-4">Awarded to students with outstanding academic performance in qualifying examinations.</p>
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Eligibility:</span> 90%+ in 10+2 / Degree</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Benefit:</span> Up to 100% tuition fee waiver</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Renewal:</span> Based on academic performance</p>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-accent-blue font-medium group">
+                        Learn More <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <!-- Scholarship 2 -->
+                <div class="bg-vintage-blue p-6 rounded-xl shadow-lg course-card fade-in hover-effect advanced-glow border border-gray-700 transform transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-green-500/20 flex items-center justify-center mb-4 bounce-slow">
+                        <i class="fas fa-hand-holding-heart text-green-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Economically Weaker Section</h3>
+                    <p class="text-gray-300 mb-4">Financial assistance for students from economically disadvantaged backgrounds.</p>
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Eligibility:</span> Family income < ₹5 Lakhs/annum</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Benefit:</span> Up to 50% fee concession</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Documents:</span> Income certificate required</p>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-accent-blue font-medium group">
+                        Learn More <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <!-- Scholarship 3 -->
+                <div class="bg-vintage-blue p-6 rounded-xl shadow-lg course-card fade-in hover-effect advanced-glow border border-gray-700 transform transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-blue-500/20 flex items-center justify-center mb-4 bounce-slow">
+                        <i class="fas fa-female text-blue-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Women in Pharmacy</h3>
+                    <p class="text-gray-300 mb-4">Special scholarship to encourage female students to pursue careers in pharmaceutical sciences.</p>
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Eligibility:</span> Female candidates with 75%+</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Benefit:</span> 25% tuition fee waiver</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Additional:</span> Mentorship program</p>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-accent-blue font-medium group">
+                        Learn More <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <!-- Scholarship 4 -->
+                <div class="bg-vintage-blue p-6 rounded-xl shadow-lg course-card fade-in hover-effect advanced-glow border border-gray-700 transform transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-purple-500/20 flex items-center justify-center mb-4 bounce-slow">
+                        <i class="fas fa-medal text-purple-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Sports Scholarship</h3>
+                    <p class="text-gray-300 mb-4">For students with exceptional achievements in sports at state/national level.</p>
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Eligibility:</span> State/National level players</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Benefit:</span> Up to 50% fee concession</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Documents:</span> Sports achievement certificates</p>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-accent-blue font-medium group">
+                        Learn More <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <!-- Scholarship 5 -->
+                <div class="bg-vintage-blue p-6 rounded-xl shadow-lg course-card fade-in hover-effect advanced-glow border border-gray-700 transform transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-red-500/20 flex items-center justify-center mb-4 bounce-slow">
+                        <i class="fas fa-hands-helping text-red-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Single Parent Scholarship</h3>
+                    <p class="text-gray-300 mb-4">Financial support for students from single-parent families.</p>
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Eligibility:</span> Single parent family</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Benefit:</span> 30% tuition fee waiver</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Documents:</span> Affidavit and income proof</p>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-accent-blue font-medium group">
+                        Learn More <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <!-- Scholarship 6 -->
+                <div class="bg-vintage-blue p-6 rounded-xl shadow-lg course-card fade-in hover-effect advanced-glow border border-gray-700 transform transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-indigo-500/20 flex items-center justify-center mb-4 bounce-slow">
+                        <i class="fas fa-book-reader text-indigo-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Pharmacy Council of India Scholarship</h3>
+                    <p class="text-gray-300 mb-4">PCI sponsored scholarships for meritorious pharmacy students.</p>
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Eligibility:</span> As per PCI guidelines</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Benefit:</span> ₹10,000 per month stipend</p>
+                        <p class="text-sm text-gray-400"><span class="font-bold text-accent-blue">Application:</span> Through PCI portal</p>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-accent-blue font-medium group">
+                        Learn More <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Dates Countdown -->
+    <section class="py-16 bg-vintage-blue">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 fade-in font-playfair text-shadow">Important <span class="enhanced-gradient">Dates</span></h2>
+            
+            <div class="bg-dark-blue rounded-xl shadow-lg p-8 advanced-glow border border-gray-700 fade-in">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold text-white mb-2">Application Deadline Countdown</h3>
+                    <p class="text-gray-300">Last date to apply for Pharmacy College Entrance Test (PCET) 2025</p>
+                </div>
+                
+                <div class="flex justify-center space-x-4 mb-8">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="countdown-days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="countdown-hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="countdown-minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="countdown-seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="admission-table w-full">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Online Application</td>
+                                <td>01 January 2025</td>
+                                <td>31 March 2025</td>
+                                <td class="text-green-400">Open</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">PCET 2025</td>
+                                <td>15 April 2025</td>
+                                <td>30 April 2025</td>
+                                <td class="text-yellow-400">Upcoming</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Result Declaration</td>
+                                <td>15 May 2025</td>
+                                <td>15 May 2025</td>
+                                <td class="text-gray-400">-</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Counseling</td>
+                                <td>01 June 2025</td>
+                                <td>15 June 2025</td>
+                                <td class="text-gray-400">-</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Admission</td>
+                                <td>16 June 2025</td>
+                                <td>30 June 2025</td>
+                                <td class="text-gray-400">-</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Commencement of Classes</td>
+                                <td>01 July 2025</td>
+                                <td>01 July 2025</td>
+                                <td class="text-gray-400">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Prospectus & CTA -->
+    <section class="py-16 bg-dark-blue">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-gradient-to-r from-accent-blue to-light-blue rounded-xl shadow-lg p-8 advanced-glow border border-gray-700 fade-in">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 font-playfair text-shadow">Ready to Begin Your <span class="text-white">Pharmacy Journey</span>?</h2>
+                    <p class="text-xl mb-8 max-w-2xl mx-auto text-shadow">Download our detailed prospectus for complete information about programs, admission process, and campus life.</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#" class="inline-flex items-center bg-dark-blue hover:bg-vintage-blue text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl btn-special glow">
+                            <i class="fas fa-download mr-2"></i> Download Prospectus
+                        </a>
+                        <button id="apply-now-bottom" class="inline-flex items-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl btn-special pulse-glow">
+                            Apply Now <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-blue border-t border-gray-700 py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- College Info -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-accent-blue flex items-center justify-center mr-3 glow">
+                            <i class="fas fa-mortar-pestle text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-playfair text-xl font-bold text-white">Pharmacy College</h2>
+                            <p class="text-xs text-light-blue">HYDERABAD</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Premier institution for pharmaceutical education and research in Hyderabad.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-accent-blue transition-all duration-300 transform hover:scale-125">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent-blue transition-all duration-300 transform hover:scale-125">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent-blue transition-all duration-300 transform hover:scale-125">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent-blue transition-all duration-300 transform hover:scale-125">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-accent-blue mt-1 mr-3"></i>
+                            <span class="text-gray-400">Pharmacy College Road, Hitech City, Hyderabad, Telangana 500081</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-accent-blue mr-3"></i>
+                            <span class="text-gray-400">+91 40 1234 5678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-accent-blue mr-3"></i>
+                            <span class="text-gray-400">info@pharmacycollege.edu.in</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">About Us</a></li>
+                        <li><a href="courses.html" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">Courses</a></li>
+                        <li><a href="research.html" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">Research</a></li>
+                        <li><a href="admissions.html" class="text-accent-blue transition-colors duration-300">Admissions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent-blue transition-colors duration-300">Placements</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-vintage-blue text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-accent-blue w-full border border-gray-700">
+                        <button class="bg-accent-blue hover:bg-light-blue text-white px-4 py-2 rounded-r-lg transition-colors duration-300 glow">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Pharmacy College, Hyderabad. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.querySelector('.cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        
+        // Add hover effect to cursor
+        const hoverElements = document.querySelectorAll('a, button, .tilt-card, .hover-effect, .course-card');
+        hoverElements.forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                cursor.classList.add('hover');
+            });
+            element.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hover');
+            });
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Create floating pebbles
+        const pebblesContainer = document.getElementById('pebbles-container');
+        for (let i = 0; i < 30; i++) {
+            const pebble = document.createElement('div');
+            pebble.classList.add('pebble', 'animate-float');
+            
+            // Random size between 10px and 40px
+            const size = Math.random() * 30 + 10;
+            pebble.style.width = `${size}px`;
+            pebble.style.height = `${size}px`;
+            
+            // Random position
+            pebble.style.left = `${Math.random() * 100}%`;
+            pebble.style.top = `${Math.random() * 100}%`;
+            
+            // Random animation delay
+            pebble.style.animationDelay = `${Math.random() * 15}s`;
+            
+            pebblesContainer.appendChild(pebble);
+        }
+        
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Initial check in case elements are already in view
+        fadeInOnScroll();
+        
+        // Enhanced hover effects for course cards
+        const courseCards = document.querySelectorAll('.course-card');
+        courseCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) rotateY(8deg) rotateX(5deg) scale(1.03)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) rotateY(0) rotateX(0) scale(1)';
+            });
+        });
+        
+        // Accordion functionality
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const isActive = content.classList.contains('active');
+                
+                // Close all accordion items
+                document.querySelectorAll('.accordion-content').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // If it wasn't active, open it
+                if (!isActive) {
+                    content.classList.add('active');
+                }
+            });
+        });
+        
+        // Countdown timer
+        function updateCountdown() {
+            const countdownDate = new Date('March 31, 2025 23:59:59').getTime();
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown-days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('countdown-hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('countdown-minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('countdown-seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            if (distance < 0) {
+                clearInterval(countdownTimer);
+                document.getElementById('countdown-days').textContent = '00';
+                document.getElementById('countdown-hours').textContent = '00';
+                document.getElementById('countdown-minutes').textContent = '00';
+                document.getElementById('countdown-seconds').textContent = '00';
+            }
+        }
+        
+        const countdownTimer = setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Apply Now button functionality
+        const applyNowButtons = document.querySelectorAll('#apply-now-hero, #apply-now-bottom');
+        applyNowButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Animation effect
+                button.classList.add('animate-pulse');
+                setTimeout(() => {
+                    button.classList.remove('animate-pulse');
+                }, 1000);
+                
+                // In a real application, this would redirect to the application form
+                alert('Redirecting to the online application form...');
+                // window.location.href = 'apply.html';
+            });
+        });
+    </script>
+</body>
+</html>
